@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+build/
+
+# Environment files (never commit real secrets or private numbers)
+.env
+.env.*
+!.env.example
+
+# Private raw source documents (keep outside public/ and Git)
+private/
+uploads/
+*.pdf.raw
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Vercel
+.vercel/

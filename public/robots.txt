@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update with your deployed Vercel domain before publishing
+# Sitemap: https://your-portfolio.vercel.app/sitemap.xml

@@ -1,0 +1,277 @@
+/**
+ * Centralized project showcase data (8 featured projects).
+ * Repository and live demo URLs were verified against public endpoints on 2026-12-17.
+ * Unavailable or broken links are kept `null` so buttons remain hidden until updated.
+ */
+export const PROJECT_FILTERS = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'frontend', label: 'Frontend' },
+  { id: 'ai', label: 'Artificial Intelligence' },
+  { id: 'fullstack', label: 'Full-Stack' },
+  { id: 'internship', label: 'Internship' },
+];
+
+export const projects = [
+  {
+    id: 'veloop-rewards',
+    index: '01',
+    name: 'VELOOP Rewards',
+    category: 'Frontend Development & Internship',
+    status: 'Internship Completed',
+    tags: ['frontend', 'internship'],
+    shortDescription:
+      'A responsive gamified rewards dashboard developed during a frontend development internship, combining interactive XP earning experiences with reward milestones and level progression.',
+    detailedDescription:
+      'Built as part of a one-month frontend development internship at VELOOP Rewards, this responsive web dashboard pairs gamified XP earning mechanics with structured level progression, daily missions, milestone rewards, and animated level-up celebrations backed by client-side localStorage persistence.',
+    contribution:
+      'Sole frontend implementation completed during the VELOOP Rewards internship (React, JavaScript, and CSS).',
+    features: [
+      'XP Catcher interactive mini-game',
+      'XP tracking and level progression system',
+      'Daily missions and reward milestones',
+      'Animated level-up celebrations',
+      'Persistent progress using localStorage',
+      'Responsive dashboard layout across devices',
+      'Interactive 3D accents and reward experiences',
+    ],
+    techStack: ['React', 'Vite', 'JavaScript', 'CSS', 'Bootstrap', 'Three.js', 'Lucide React'],
+    cardTech: ['React', 'Vite', 'JavaScript', 'CSS'],
+    image: '/projects/veloop-rewards.webp',
+    imageAlt: 'Live dashboard screenshot of VELOOP Rewards displaying user XP, level progression, and mystery box rewards',
+    githubUrl: 'https://github.com/Harish-Pasunuru/Veloop-rewards',
+    liveUrl: 'https://veloop-rewards-liart.vercel.app/',
+    disclaimer: null,
+    urlNote: null,
+  },
+  {
+    id: 'citypulse-ai',
+    index: '02',
+    name: 'CITYPULSE AI',
+    category: 'Artificial Intelligence & Urban Intelligence',
+    status: 'In Development',
+    tags: ['ai', 'fullstack'],
+    shortDescription:
+      'An AI-powered urban intelligence and educational simulation platform designed to explore environmental conditions, infrastructure risks, and urban safety insights.',
+    detailedDescription:
+      'A browser-based urban intelligence command center currently in active development. It combines a procedural 5×5 zone 3D city simulation and urban waterlogging model with live Open-Meteo weather forecast data, recorded USGS earthquake feeds, scenario comparisons, AI-assisted analysis workflows, and an interactive guided presentation tour. Planned features such as RoadGuard hazard alerts remain part of ongoing development.',
+    contribution: 'Personal project — active iterative development.',
+    features: [
+      'Geographic city profiles and search',
+      'Procedural interactive 3D city simulation',
+      'Live weather forecast integration (Open-Meteo)',
+      'Rainfall visualization and waterlogging simulation',
+      'Recorded USGS earthquake catalog monitoring',
+      'AI-assisted urban analysis and before/after comparisons',
+      'Interactive guided tour and scenario views',
+      'RoadGuard hazard alerts (ongoing development area)',
+    ],
+    techStack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Three.js',
+      'React Three Fiber',
+      'Zustand',
+      'Framer Motion',
+      'Drizzle ORM',
+      'PostgreSQL',
+      'Zod',
+    ],
+    cardTech: ['Next.js', 'TypeScript', 'Three.js', 'Tailwind CSS'],
+    image: '/projects/citypulse-ai.webp',
+    imageAlt: 'Live screenshot of CITYPULSE AI Command Center showing a procedural 3D city grid, rainfall scenario metrics, and live weather panel',
+    githubUrl: 'https://github.com/Harish-Pasunuru/CITYPULSE-AI',
+    liveUrl: 'https://citypulse-ai-mauve.vercel.app/',
+    disclaimer:
+      'Educational simulation only — simulated outputs rely on a representative 5×5 zone model and synthetic parameters. CITYPULSE AI is not an official emergency warning, flood, or disaster prediction system. The project is actively in development and pending features are not claimed as complete.',
+    urlNote: null,
+  },
+  {
+    id: 'find-out',
+    index: '03',
+    name: 'Find_out',
+    category: 'Collaborative Full-Stack Cybersecurity',
+    status: 'In Development',
+    tags: ['fullstack', 'frontend', 'ai'],
+    shortDescription:
+      'A collaborative AI-assisted digital risk protection platform focused on identifying potential online threats, brand impersonation, and suspicious applications.',
+    detailedDescription:
+      'Developed collaboratively by Team PIRATES for the HacXLerate 2026 national-level hackathon (Round 2 Qualified), Find_out explores digital risk assessment, brand impersonation detection, suspicious application monitoring, investigation workflows, and AI-assisted security insights. This project remains in active development and not all backend modules or AI gateway integrations are finalized in the live deployment.',
+    contribution:
+      'Team PIRATES collaborative project (HacXLerate 2026 — Round 2 Qualified). My role was Frontend Developer, building interface components and dashboard views; overall backend, database, and platform architecture were collaborative team efforts rather than sole ownership.',
+    features: [
+      'Digital risk assessment overview dashboard',
+      'Brand impersonation detection workflows',
+      'Suspicious application and external watch monitoring',
+      'Investigation, findings, and evidence views',
+      'AI-assisted copilot security insights (in development)',
+    ],
+    techStack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'Zod',
+      'Axios',
+      'Docker',
+    ],
+    cardTech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    image: '/projects/find-out.webp',
+    imageAlt: 'Live screenshot of Find_out Digital Risk Protection Threat Intelligence Dashboard',
+    githubUrl: 'https://github.com/Harish-Pasunuru/Find_Out',
+    liveUrl: 'https://findout-henna.vercel.app/',
+    disclaimer:
+      'Collaborative team build (Team PIRATES — my contribution: Frontend Developer). Currently in development; some backend integrations and external AI modules are not yet complete.',
+    urlNote: null,
+  },
+  {
+    id: 'careconnect',
+    index: '04',
+    name: 'CareConnect',
+    category: 'Healthcare Web Application',
+    status: 'Completed',
+    tags: ['frontend', 'fullstack'],
+    shortDescription:
+      'A multi-hospital discovery platform that helps users explore suitable hospitals based on health concerns, distance, and location with multilingual support.',
+    detailedDescription:
+      'CareConnect streamlines finding nearby hospitals by pairing a clean, accessible multi-page web interface with a serverless hospital lookup endpoint (supporting Geoapify and OpenStreetMap Overpass fallback with distance calculation). Users can browse hospitals, doctors, and branches across multiple languages and explore appointment pages.',
+    contribution: 'Personal web application project.',
+    features: [
+      'Location-based multi-hospital discovery',
+      'Hospital recommendations by health concern',
+      'Distance calculation and caching via serverless API',
+      'Multilingual interface support',
+      'Doctors, branches, and appointment exploration pages',
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript', 'Vercel Serverless Functions', 'Overpass API', 'Geoapify'],
+    cardTech: ['HTML', 'CSS', 'JavaScript', 'Serverless API'],
+    image: '/projects/careconnect.webp',
+    imageAlt: 'Live screenshot of CareConnect hospital discovery homepage',
+    githubUrl: 'https://github.com/Harish-Pasunuru/CarecConnect',
+    liveUrl: 'https://care-connect-rose-tau.vercel.app/',
+    disclaimer:
+      'CareConnect is a hospital discovery and information platform only — it is not a medical diagnosis system and does not provide clinical advice.',
+    urlNote: null,
+  },
+  {
+    id: 'siera-ai',
+    index: '05',
+    name: 'Siera AI',
+    category: 'Artificial Intelligence',
+    status: 'Completed',
+    tags: ['ai', 'frontend'],
+    shortDescription:
+      'A personal AI assistant web application featuring an interactive conversational interface, prompt suggestions, and AI-powered chat capabilities.',
+    detailedDescription:
+      'Siera AI delivers a sleek, dark-themed personal assistant interface supporting conversational prompts, recent chat history sidebar management, and AI API integration with web-search and image-upload UI workflows.',
+    contribution: 'Personal AI web application project.',
+    features: [
+      'AI-powered conversational chat interface',
+      'AI model and API integration',
+      'Recent chat history and quick-start prompt cards',
+      'Clean responsive web interface with mobile sidebar',
+      'Clear chat and new session controls',
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript', 'AI API Integration', 'Vercel'],
+    cardTech: ['Web UI', 'JavaScript', 'AI API Integration', 'Vercel'],
+    image: '/projects/siera-ai.webp',
+    imageAlt: 'Live screenshot of Siera AI conversational assistant interface',
+    // Verified on 2026-12-17: https://github.com/Harish-Pasunuru/Siera_AI_Vercel returned HTTP 404 (private or renamed).
+    githubUrl: null,
+    liveUrl: 'https://sieraaivercel.vercel.app/',
+    disclaimer: null,
+    urlNote:
+      'Source repository button is hidden because the supplied GitHub URL (Siera_AI_Vercel) returned HTTP 404 during verification. Exact server-side repository stack will be confirmed once the repository is made public or an updated URL is configured.',
+  },
+  {
+    id: 'elitekart',
+    index: '06',
+    name: 'EliteKart',
+    category: 'E-Commerce',
+    status: 'Completed',
+    tags: ['frontend'],
+    shortDescription:
+      'An online shopping web application built with core web technologies to provide product browsing, authentication screens, and checkout flows.',
+    detailedDescription:
+      'EliteKart is an academic e-commerce web application implementing product catalog listings, user login/registration pages, cart and ordering flows, UPI QR code payment screens, Cash on Delivery options, and product review sections.',
+    contribution: 'Personal frontend e-commerce project.',
+    features: [
+      'Product catalog listings and detail pages',
+      'User login and account creation pages',
+      'Shopping cart and order flow',
+      'Simulated UPI QR payment screen',
+      'Cash on Delivery checkout option',
+      'Product reviews section',
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript', 'Dockerfile'],
+    cardTech: ['HTML', 'CSS', 'JavaScript'],
+    image: '/projects/elitekart.webp',
+    imageAlt: 'Live screenshot of EliteKart product listing storefront',
+    githubUrl: 'https://github.com/Harish-Pasunuru/EliteKart',
+    liveUrl: 'https://7794808975.bytexl.live/',
+    disclaimer:
+      'Demo/academic checkout interface — does not perform verified production payment processing.',
+    urlNote: null,
+  },
+  {
+    id: 'fleetflow',
+    index: '07',
+    name: 'FleetFlow',
+    category: 'Vehicle Rental Management System',
+    status: 'Running',
+    tags: ['fullstack'],
+    shortDescription:
+      'A full-stack vehicle rental and tracking management system designed to centralize vehicles, customers, rentals, payments, and maintenance operations.',
+    detailedDescription:
+      'FleetFlow provides a centralized management dashboard for vehicle rental operations, connecting an HTML/CSS/JavaScript frontend to a Node.js, Express, and MySQL backend to organize customers, employees, vehicle inventory, active rentals, payment records, maintenance logs, and tracking workflows.',
+    contribution: 'Vehicle rental management system project.',
+    features: [
+      'Customer and employee management',
+      'Vehicle inventory management',
+      'Rental booking and active record tracking',
+      'Payment management overview',
+      'Maintenance records tracking',
+      'Vehicle tracking management module',
+    ],
+    techStack: ['JavaScript', 'HTML', 'CSS', 'Node.js', 'Express', 'MySQL', 'Dockerfile'],
+    cardTech: ['JavaScript', 'Node.js', 'Express', 'MySQL'],
+    image: '/projects/fleetflow.webp',
+    imageAlt: 'Live screenshot of FleetFlow Vehicle Rental Management dashboard',
+    githubUrl: 'https://github.com/Harish-Pasunuru/FleetFlow',
+    // Verified on 2026-12-17: fleetflow-three-xi.vercel.app returned HTTP 200; fleetflow-lovat.vercel.app returned HTTP 404.
+    liveUrl: 'https://fleetflow-three-xi.vercel.app/',
+    disclaimer: null,
+    urlNote: null,
+  },
+  {
+    id: 'futureflow-ai',
+    index: '08',
+    name: 'FutureFlow AI',
+    category: 'Artificial Intelligence & Career Guidance',
+    status: 'In Development',
+    tags: ['ai'],
+    shortDescription:
+      'An AI-powered career recommendation platform currently in development to help users explore suitable career opportunities interactively.',
+    detailedDescription:
+      'FutureFlow AI is an upcoming AI-assisted career guidance project exploring personalized career recommendations, structured opportunity discovery, and an engaging interactive frontend experience. Repository and live deployment links will be published once development milestones are ready.',
+    contribution: 'Personal project — currently in early development.',
+    features: [
+      'AI-assisted career recommendations (planned/in progress)',
+      'Career opportunity exploration workflows',
+      'Interactive, user-friendly web experience',
+    ],
+    techStack: ['AI API Integration', 'Web Application'],
+    cardTech: ['In Development', 'AI Guidance'],
+    image: null,
+    imageAlt: 'Placeholder preview for FutureFlow AI — currently in development',
+    githubUrl: null,
+    liveUrl: null,
+    disclaimer:
+      'Currently in development — source code and live deployment have not been published yet.',
+    urlNote: 'Repository and live demo buttons will appear automatically once valid URLs are added to src/data/projects.js.',
+  },
+];

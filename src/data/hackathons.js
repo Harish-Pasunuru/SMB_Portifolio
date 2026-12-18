@@ -1,0 +1,88 @@
+/**
+ * Centralized hackathon journey data (4 hackathons).
+ * Length drives the dynamic animated statistics counter.
+ * Only confirmed facts, dates, teams, and achievements are recorded.
+ */
+export const hackathons = [
+  {
+    id: 'hacxlerate-2026',
+    index: '01',
+    name: 'HacXLerate 2026',
+    organizer: 'byteXL',
+    platform: null,
+    category: 'National-Level Hackathon',
+    team: 'Team PIRATES',
+    role: 'Frontend Developer',
+    projectName: 'Digital Risk Protection Platform — Find_out',
+    relatedProjectId: 'find-out',
+    achievement: 'Round 2 Qualified & Participated',
+    highlightAchievement: true,
+    confirmedDate: '2026',
+    description:
+      'Participated in a national-level hackathon as part of Team PIRATES, contributing to frontend development for a digital risk protection platform and qualifying for Round 2.',
+    associatedOrgs: [],
+    certificateId: 'hacxlerate-2026',
+  },
+  {
+    id: 'innovex-2026',
+    index: '02',
+    name: 'INNOVEX 2026',
+    organizer: 'Innovation Hacks',
+    platform: 'Unstop',
+    category: 'Hackathon',
+    team: 'Team PIRATES',
+    role: 'Team Member',
+    projectName: null,
+    relatedProjectId: null,
+    achievement: 'Certificate of Participation',
+    highlightAchievement: false,
+    confirmedDate: '2026',
+    description:
+      'Participated in INNOVEX 2026 as a member of Team PIRATES, exploring collaborative innovation and problem-solving.',
+    associatedOrgs: [],
+    certificateId: 'innovex-2026',
+  },
+  {
+    id: 'think-sprint-3',
+    index: '03',
+    name: 'THINK SPRINT 3.0',
+    organizer: null,
+    platform: null,
+    category: '24-Hour National Hackathon',
+    team: null,
+    role: 'Participant',
+    projectName: null,
+    relatedProjectId: null,
+    achievement: 'Certificate of Participation',
+    highlightAchievement: false,
+    confirmedDate: null,
+    description:
+      'Participated in a 24-hour national hackathon focused on innovation, collaboration and problem-solving.',
+    associatedOrgs: [
+      'Student Tribe',
+      'ReView AI Tech and Solutions',
+      'Tech Club',
+      'Partsly',
+    ],
+    certificateId: 'think-sprint-3',
+  },
+  {
+    id: '404-hackathon',
+    index: '04',
+    name: '404 Hackathon',
+    organizer: 'haX baby',
+    platform: 'Unstop',
+    category: 'Hackathon',
+    team: 'Team INTERNS',
+    role: 'Team Member',
+    projectName: null,
+    relatedProjectId: null,
+    achievement: 'Certificate of Participation',
+    highlightAchievement: false,
+    confirmedDate: null,
+    description:
+      'Participated in the 404 Hackathon as a member of Team INTERNS, gaining experience in collaborative innovation and problem-solving.',
+    associatedOrgs: [],
+    certificateId: '404-hackathon',
+  },
+];
