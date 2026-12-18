@@ -325,7 +325,7 @@ export function Hero({ ready }) {
                     alt={profile.portrait.alt}
                     width={profile.portrait.width}
                     height={profile.portrait.height}
-                    fetchPriority="high"
+                    fetchpriority="high"
                     decoding="sync"
                     className="hero__portrait-img"
                   />

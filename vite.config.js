@@ -6,6 +6,9 @@ export default defineConfig({
   server: {
     host: 'localhost',
     port: 5173,
+    watch: {
+      ignored: ['**/public/certificates/**'],
+    },
   },
   preview: {
     host: 'localhost',

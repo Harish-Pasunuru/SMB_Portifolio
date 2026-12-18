@@ -57,7 +57,7 @@ export function CertificatesSection({ onSelectCertificate }) {
           </div>
         ) : (
           <div className="certs-grid">
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence>
               {filtered.map((cert) => (
                 <CertificateCard
                   key={cert.id}

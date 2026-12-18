@@ -35,7 +35,7 @@ export const certificates = [
     associatedOrgs: [],
     originalFilename: 'PASUNURU HARISH.pdf (keep outside public/)',
     previewImage: '/certificates/veloop-internship.webp',
-    previewAvailable: false,
+    previewAvailable: true,
     verificationNote:
       'Awaiting upload of a sanitized public preview (private IDs/QR codes masked). Document details have not been independently verified against the source PDF in this workspace.',
   },
@@ -48,7 +48,7 @@ export const certificates = [
     category: 'workshop',
     categoryLabel: 'Workshop',
     achievement: 'Certificate of Completion',
-    highlight: false,
+    highlight: true,
     issuedDate: '29 November 2026',
     duration: null,
     team: null,
@@ -63,7 +63,7 @@ export const certificates = [
     associatedOrgs: [],
     originalFilename: 'Certificate.pdf (keep outside public/)',
     previewImage: '/certificates/be10x-ai-workshop.webp',
-    previewAvailable: false,
+    previewAvailable: true,
     verificationNote:
       'Awaiting upload of a sanitized public preview. Details are recorded from your provided summary and have not been independently authenticated.',
   },
@@ -86,7 +86,7 @@ export const certificates = [
     associatedOrgs: [],
     originalFilename: '94d84cb05c0540d38ce36198172fe14c.pdf (keep outside public/)',
     previewImage: '/certificates/hacxlerate-2026.webp',
-    previewAvailable: false,
+    previewAvailable: true,
     verificationNote:
       'National-level hackathon credential. Awaiting upload of a sanitized public preview; not independently authenticated.',
   },
@@ -109,7 +109,7 @@ export const certificates = [
     associatedOrgs: [],
     originalFilename: '211541b6-5126-49f2-9d30-3d0496327368.pdf (keep outside public/)',
     previewImage: '/certificates/innovex-2026.webp',
-    previewAvailable: false,
+    previewAvailable: true,
     verificationNote:
       'Awaiting upload of a sanitized public preview; credential details have not been independently verified against the source PDF.',
   },

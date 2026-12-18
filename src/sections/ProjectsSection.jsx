@@ -86,7 +86,7 @@ export function ProjectsSection({ onSelectProject }) {
             </div>
           ) : (
             <div className="projects-grid">
-              <AnimatePresence mode="popLayout">
+              <AnimatePresence>
                 {filtered.map((project) => (
                   <ProjectCard
                     key={project.id}
