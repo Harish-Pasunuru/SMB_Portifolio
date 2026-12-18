@@ -494,6 +494,14 @@
   display: flex;
 }
 
+.project-card-scroll-shell {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
 .project-card {
   width: 100%;
   display: flex;

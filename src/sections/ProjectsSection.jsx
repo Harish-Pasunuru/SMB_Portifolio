@@ -6,7 +6,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { ProjectFilters } from '../components/ProjectFilters';
 import { ProjectCard } from '../components/ProjectCard';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { gsap } from '../animations/gsapConfig';
+import { gsap, ScrollTrigger } from '../animations/gsapConfig';
 
 export function ProjectsSection({ onSelectProject }) {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -28,31 +28,94 @@ export function ProjectsSection({ onSelectProject }) {
     return projects.filter((p) => p.tags.includes(activeFilter));
   }, [activeFilter]);
 
-  // 3D perspective depth fly-in entrance inspired by Portfolio_Reference.mp4 (t=15.0s–17.5s)
+  // Reversible curved 3D entrance. The outer motion slot owns layout animation,
+  // while this shell owns scroll transforms so hover tilt remains independent.
   useEffect(() => {
     if (reducedMotion || !stageRef.current) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.from('.project-card', {
-        opacity: 0,
-        transformPerspective: 1400,
-        z: -200,
-        y: 64,
-        rotateX: 14,
-        rotateY: (i) => (i % 3 === 0 ? 10 : i % 3 === 2 ? -10 : 0),
-        scale: 0.88,
-        duration: 0.82,
-        stagger: { each: 0.08, from: 'center' },
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: stageRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-    }, stageRef);
-    return () => ctx.revert();
-  }, [reducedMotion]);
+    const mm = gsap.matchMedia();
+    const section = stageRef.current.closest('#projects');
+    const heading = section?.querySelector('.section-header');
+    const cards = stageRef.current.querySelectorAll('.project-card-scroll-shell');
+
+    mm.add(
+      {
+        desktop: '(min-width: 681px)',
+        mobile: '(max-width: 680px)',
+      },
+      (context) => {
+        const { desktop } = context.conditions;
+        const radius = desktop ? 270 : 86;
+        const depth = desktop ? -250 : -120;
+
+        if (heading) {
+          gsap.from(heading, {
+            clipPath: 'inset(0 100% 0 0)',
+            y: desktop ? 28 : 16,
+            opacity: 0,
+            duration: desktop ? 0.85 : 0.55,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 88%',
+              once: true,
+            },
+          });
+        }
+
+        cards.forEach((card, index) => {
+          const position = cards.length === 1 ? 0.5 : index / (cards.length - 1);
+          const angle = position * Math.PI;
+          const arcX = Math.cos(angle) * radius;
+          const arcY = Math.sin(angle) * (desktop ? -190 : -72);
+          const arcRotateY = Math.cos(angle) * (desktop ? 24 : 10);
+          const arcRotateZ = Math.sin(angle) * (desktop ? 11 : 5);
+
+          gsap.fromTo(
+            card,
+            {
+              opacity: 0,
+              x: arcX,
+              y: arcY + (desktop ? 92 : 38),
+              z: depth,
+              rotateX: desktop ? 24 : 13,
+              rotateY: arcRotateY,
+              rotateZ: arcRotateZ,
+              scale: desktop ? 0.78 : 0.88,
+              transformPerspective: desktop ? 1250 : 900,
+              transformOrigin: '50% 55%',
+            },
+            {
+              opacity: 1,
+              x: 0,
+              y: 0,
+              z: 0,
+              rotateX: 0,
+              rotateY: 0,
+              rotateZ: 0,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: stageRef.current,
+                start: desktop ? 'top 86%' : 'top 92%',
+                end: desktop ? 'bottom 46%' : 'bottom 72%',
+                scrub: desktop ? 1.15 : 0.65,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
+      }
+    );
+
+    const refresh = () => gsap.delayedCall(0.1, () => ScrollTrigger.refresh());
+    window.addEventListener('load', refresh);
+    refresh();
+
+    return () => {
+      window.removeEventListener('load', refresh);
+      mm.revert();
+    };
+  }, [filtered, reducedMotion]);
 
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">
