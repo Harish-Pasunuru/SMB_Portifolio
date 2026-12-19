@@ -78,7 +78,7 @@ ol {
 }
 
 ::selection {
-  background: rgba(225, 29, 72, 0.45);
+  background: rgba(207, 17, 44, 0.48);
   color: #ffffff;
 }
 
@@ -111,11 +111,12 @@ ol {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3f1020, #e11d48);
+  background: linear-gradient(180deg, #3a030d, #cf112c);
   border-radius: var(--radius-pill);
 }
 
-/* Global Ambient Backdrop */
+/* Global Ambient Backdrop — deep near-black obsidian with subtle burgundy scattering.
+   Organic animated nebula clouds & multi-depth bokeh/embers live in ParticleBackground. */
 .ambient-stage {
   position: fixed;
   inset: 0;
@@ -123,47 +124,10 @@ ol {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 68% 58% at 18% 52%, rgba(159, 18, 57, 0.34), transparent 68%),
-    radial-gradient(ellipse 52% 46% at 84% 22%, rgba(136, 19, 55, 0.2), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 72% 86%, rgba(127, 29, 29, 0.16), transparent 68%),
-    var(--bg-main);
-}
-
-.ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(110px);
-  will-change: transform, opacity;
-  animation: auraDrift 16s ease-in-out infinite;
-}
-
-.ambient-orb--one {
-  width: min(62vw, 760px);
-  height: min(62vw, 760px);
-  left: -12%;
-  top: 18%;
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.38) 0%, rgba(136, 19, 55, 0.14) 50%, transparent 72%);
-}
-
-.ambient-orb--two {
-  width: min(50vw, 620px);
-  height: min(50vw, 620px);
-  right: -10%;
-  bottom: 10%;
-  background: radial-gradient(circle, rgba(255, 23, 68, 0.24) 0%, rgba(76, 5, 25, 0.1) 52%, transparent 72%);
-  animation-delay: -6s;
-  animation-duration: 21s;
-}
-
-.ambient-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.045;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+    radial-gradient(ellipse 74% 62% at 16% 52%, rgba(92, 6, 20, 0.28), transparent 72%),
+    radial-gradient(ellipse 58% 50% at 86% 24%, rgba(68, 4, 16, 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 48% at 68% 88%, rgba(84, 6, 18, 0.16), transparent 72%),
+    linear-gradient(180deg, #040407 0%, #060508 50%, #040406 100%);
 }
 
 .app-shell {
@@ -254,7 +218,7 @@ ol {
   max-width: var(--container-max);
   height: 1px;
   margin-inline: auto;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), rgba(225, 29, 72, 0.35), rgba(255, 255, 255, 0.12), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), rgba(207, 17, 44, 0.35), rgba(255, 255, 255, 0.12), transparent);
   overflow: hidden;
 }
 
@@ -332,7 +296,7 @@ ol {
 
 .btn--primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px -4px rgba(255, 23, 68, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 30px -4px rgba(255, 30, 56, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn--glass {
@@ -345,19 +309,19 @@ ol {
 .btn--glass:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: var(--border-accent-bright);
-  box-shadow: 0 10px 26px -6px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 26px -6px rgba(207, 17, 44, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn--outline {
-  background: rgba(225, 29, 72, 0.08);
+  background: rgba(207, 17, 44, 0.08);
   color: var(--text-primary);
   border: 1px solid var(--border-accent);
-  box-shadow: 0 0 18px -6px rgba(225, 29, 72, 0.4);
+  box-shadow: 0 0 18px -6px rgba(207, 17, 44, 0.4);
 }
 
 .btn--outline:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: rgba(225, 29, 72, 0.2);
+  background: rgba(207, 17, 44, 0.2);
   border-color: var(--accent-neon);
   box-shadow: var(--shadow-crimson);
 }
@@ -400,8 +364,8 @@ ol {
 
 .chip--accent {
   color: #ffe4e6;
-  background: rgba(225, 29, 72, 0.16);
-  border-color: rgba(225, 29, 72, 0.42);
+  background: rgba(207, 17, 44, 0.16);
+  border-color: rgba(207, 17, 44, 0.42);
 }
 
 .status-badge {
@@ -447,7 +411,7 @@ ol {
 
 .status-badge--internship {
   color: var(--status-internship);
-  background: rgba(225, 29, 72, 0.18);
+  background: rgba(207, 17, 44, 0.18);
   border-color: rgba(251, 113, 133, 0.48);
 }
 
@@ -482,7 +446,7 @@ ol {
 
 .filter-btn:hover {
   color: var(--text-primary);
-  border-color: rgba(225, 29, 72, 0.4);
+  border-color: rgba(207, 17, 44, 0.4);
 }
 
 .filter-btn.is-active {
@@ -494,9 +458,9 @@ ol {
   position: absolute;
   inset: -1px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.92), rgba(255, 23, 68, 0.8));
+  background: linear-gradient(135deg, rgba(207, 17, 44, 0.92), rgba(255, 30, 56, 0.8));
   border: 1px solid rgba(255, 113, 133, 0.6);
-  box-shadow: 0 0 22px -2px rgba(255, 23, 68, 0.55);
+  box-shadow: 0 0 22px -2px rgba(255, 30, 56, 0.55);
   z-index: -1;
 }
 
@@ -530,9 +494,9 @@ ol {
   max-height: calc(100vh - 2.5rem);
   overflow-y: auto;
   background: linear-gradient(180deg, rgba(20, 20, 28, 0.97) 0%, rgba(11, 11, 16, 0.99) 100%);
-  border: 1px solid rgba(225, 29, 72, 0.42);
+  border: 1px solid rgba(207, 17, 44, 0.42);
   border-radius: var(--radius-xl);
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.92), 0 0 55px -12px rgba(225, 29, 72, 0.42);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.92), 0 0 55px -12px rgba(207, 17, 44, 0.42);
 }
 
 .modal-dialog--fullscreen {

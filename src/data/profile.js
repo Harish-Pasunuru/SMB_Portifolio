@@ -10,19 +10,19 @@ export const profile = {
   preferredName: 'Hari',
   brand: 'HARI',
   title: 'Aspiring Frontend Developer',
+  supportingIdentity: 'Artificial Intelligence & Machine Learning Student',
   eyebrow: 'B.Tech AI & ML · Aspiring Developer',
   githubUsername: 'Harish-Pasunuru',
-  professionalEmail: '',
+  professionalEmail: 'hastagharish999@gmail.com',
 
   primaryTagline: 'Turning Ideas Into Digital Experiences.',
   secondaryTagline: 'Learn. Build. Innovate.',
 
   animatedTitles: [
     'Aspiring Frontend Developer',
-    'AI and ML Student',
     'Web Developer',
-    'AI Application Enthusiast',
-    'Creative Problem Solver',
+    'AI & ML Student',
+    'Creative Developer',
   ],
 
   heroIntro:
@@ -38,11 +38,11 @@ export const profile = {
     degree: 'B.Tech in Artificial Intelligence and Machine Learning',
     expectedGraduation: '2029',
     // Controlled by `visibility.showCollege`, `visibility.showCgpa`, `visibility.showLocation`
-    college: '',
-    cgpa: '',
+    college: "St. Mary's Engineering College",
+    cgpa: '8.10',
   },
 
-  location: '',
+  location: 'Hyderabad, Telangana, India',
 
   areasOfFocus: [
     'Responsive Web Interfaces',
@@ -68,7 +68,7 @@ export const profile = {
     showCollege: false,
     showCgpa: false,
     showLocation: false,
-    showPublicEmail: false,
+    showPublicEmail: true,
     showAvailabilityBadge: true,
   },
 

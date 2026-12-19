@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, Info, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import {
   CONTACT_LIMITS,
   validateContactField,
@@ -25,6 +25,7 @@ export function ContactForm() {
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [feedback, setFeedback] = useState('');
   const mountedAtRef = useRef(Date.now());
+  const submittingRef = useRef(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -65,11 +66,13 @@ export function ContactForm() {
     if (!CONTACT_ENABLED || !CONTACT_ENDPOINT) {
       setStatus('error');
       setFeedback(
-        'Message submission is currently disabled until a real server-side email service is configured.'
+        'The online form is temporarily unavailable. Please use the direct email, GitHub, or LinkedIn links.'
       );
       return;
     }
 
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setStatus('loading');
     setFeedback('');
 
@@ -93,6 +96,7 @@ export function ContactForm() {
         if (data.fieldErrors && typeof data.fieldErrors === 'object') {
           setErrors((prev) => ({ ...prev, ...data.fieldErrors }));
         }
+        submittingRef.current = false;
         setStatus('error');
         setFeedback(
           data.error ||
@@ -107,7 +111,9 @@ export function ContactForm() {
       setTouched({});
       setErrors({});
       mountedAtRef.current = Date.now();
+      submittingRef.current = false;
     } catch {
+      submittingRef.current = false;
       setStatus('error');
       setFeedback(
         'Network error while reaching the contact endpoint. Please check your connection or use email, GitHub, or LinkedIn.'
@@ -118,16 +124,18 @@ export function ContactForm() {
   const isDisabled = !CONTACT_ENABLED || status === 'loading';
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+    <form
+      className="contact-form"
+      onSubmit={handleSubmit}
+      noValidate
+      aria-busy={status === 'loading'}
+    >
       {!CONTACT_ENABLED && (
         <div className="contact-form__notice" role="status">
-          <Info size={18} className="contact-form__notice-icon" aria-hidden="true" />
+          <AlertCircle size={18} className="contact-form__notice-icon" aria-hidden="true" />
           <p>
-            <strong>Form submission is paused until configured.</strong> To enable real delivery, set{' '}
-            <code>RESEND_API_KEY</code>, <code>CONTACT_FROM_EMAIL</code>,{' '}
-            <code>CONTACT_RECIPIENT_EMAIL</code>, and <code>VITE_CONTACT_ENABLED=true</code> in your
-            Vercel / environment settings. Meanwhile, reach out directly using the Email, GitHub, or
-            LinkedIn links above.
+            <strong>Online form is temporarily unavailable.</strong> Please use the direct Email,
+            GitHub, or LinkedIn links above.
           </p>
         </div>
       )}
@@ -160,6 +168,7 @@ export function ContactForm() {
             value={values.name}
             onChange={handleChange}
             onBlur={handleBlur}
+            disabled={status === 'loading'}
             aria-invalid={Boolean(errors.name && touched.name)}
             aria-describedby={errors.name && touched.name ? 'contact-name-error' : undefined}
           />
@@ -183,6 +192,7 @@ export function ContactForm() {
             value={values.email}
             onChange={handleChange}
             onBlur={handleBlur}
+            disabled={status === 'loading'}
             aria-invalid={Boolean(errors.email && touched.email)}
             aria-describedby={errors.email && touched.email ? 'contact-email-error' : undefined}
           />
@@ -206,6 +216,7 @@ export function ContactForm() {
           value={values.subject}
           onChange={handleChange}
           onBlur={handleBlur}
+          disabled={status === 'loading'}
           aria-invalid={Boolean(errors.subject && touched.subject)}
           aria-describedby={errors.subject && touched.subject ? 'contact-subject-error' : undefined}
         />
@@ -233,6 +244,7 @@ export function ContactForm() {
           value={values.message}
           onChange={handleChange}
           onBlur={handleBlur}
+          disabled={status === 'loading'}
           aria-invalid={Boolean(errors.message && touched.message)}
           aria-describedby={errors.message && touched.message ? 'contact-message-error' : undefined}
         />
@@ -266,7 +278,7 @@ export function ContactForm() {
             disabled={isDisabled}
             title={
               !CONTACT_ENABLED
-                ? 'Configure server-side email settings in .env to enable sending'
+                ? 'Use the direct contact links above'
                 : 'Send message'
             }
           >
@@ -278,7 +290,7 @@ export function ContactForm() {
             ) : (
               <>
                 <Send size={15} aria-hidden="true" />
-                {CONTACT_ENABLED ? 'Send Message' : 'Sending Not Configured'}
+                {CONTACT_ENABLED ? 'Send Message' : 'Form Temporarily Unavailable'}
               </>
             )}
           </button>

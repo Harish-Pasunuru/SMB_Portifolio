@@ -5,7 +5,7 @@
       <stop offset="100%" stop-color="#08080C" stop-opacity="1" />
     </radialGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="64" y2="64">
-      <stop offset="0%" stop-color="#E11D48" />
+      <stop offset="0%" stop-color="#CF112C" />
       <stop offset="100%" stop-color="#FF1744" />
     </linearGradient>
   </defs>

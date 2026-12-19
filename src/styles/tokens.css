@@ -1,32 +1,33 @@
 :root {
-  /* Core Palette — matched to brief + Portfolio_Reference.mp4 */
-  --bg-main: #08080c;
-  --bg-secondary: #101014;
-  --bg-card: #16161c;
-  --bg-glass: rgba(16, 16, 24, 0.62);
-  --bg-glass-strong: rgba(14, 14, 21, 0.82);
-  --bg-glass-crimson: rgba(34, 11, 22, 0.56);
-  --bg-input: rgba(8, 8, 13, 0.82);
+  /* Core Palette — near-black obsidian, deep crimson & dark burgundy (V2) */
+  --bg-main: #050508;
+  --bg-secondary: #0b0b10;
+  --bg-card: #121218;
+  --bg-glass: rgba(14, 14, 20, 0.68);
+  --bg-glass-strong: rgba(11, 11, 16, 0.86);
+  --bg-glass-crimson: rgba(28, 7, 13, 0.62);
+  --bg-input: rgba(7, 7, 11, 0.86);
 
-  /* Accents */
-  --accent-primary: #e11d48;
-  --accent-neon: #ff1744;
-  --accent-rose: #fb7185;
-  --accent-crimson-deep: #4c0519;
-  --accent-magenta-haze: rgba(190, 18, 60, 0.34);
-  --accent-glow-soft: rgba(225, 29, 72, 0.28);
-  --accent-glow-strong: rgba(255, 23, 68, 0.55);
+  /* Accents — arterial crimson & dark burgundy (no pink wash) */
+  --accent-primary: #cf112c;
+  --accent-neon: #ff1e38;
+  --accent-rose: #e86b78;
+  --accent-crimson-deep: #3a030d;
+  --accent-burgundy: #5e0616;
+  --accent-magenta-haze: rgba(162, 12, 34, 0.3);
+  --accent-glow-soft: rgba(207, 17, 44, 0.24);
+  --accent-glow-strong: rgba(255, 30, 56, 0.48);
 
   /* Typography Colors */
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a6a6b0;
+  --text-muted: #72727c;
 
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-medium: rgba(255, 255, 255, 0.16);
-  --border-accent: rgba(225, 29, 72, 0.5);
-  --border-accent-bright: rgba(255, 23, 68, 0.85);
+  /* Borders — refined glass hairlines, restrained crimson accents */
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-medium: rgba(255, 255, 255, 0.145);
+  --border-accent: rgba(207, 17, 44, 0.42);
+  --border-accent-bright: rgba(255, 30, 56, 0.78);
 
   /* Status Colors */
   --status-completed: #34d399;
@@ -65,11 +66,11 @@
   --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
-  --shadow-crimson: 0 0 36px -6px rgba(225, 29, 72, 0.45);
-  --shadow-neon: 0 0 24px rgba(255, 23, 68, 0.42), 0 0 60px rgba(225, 29, 72, 0.22);
-  --shadow-btn-3d: 0 8px 22px -6px rgba(225, 29, 72, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(136, 19, 55, 0.7);
-  --shadow-btn-dark: 0 10px 24px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 10px rgba(225, 29, 72, 0.25);
+  --shadow-card: 0 22px 54px -26px rgba(0, 0, 0, 0.9);
+  --shadow-crimson: 0 0 34px -8px rgba(207, 17, 44, 0.4);
+  --shadow-neon: 0 0 22px rgba(255, 30, 56, 0.36), 0 0 56px rgba(176, 12, 34, 0.2);
+  --shadow-btn-3d: 0 8px 22px -6px rgba(207, 17, 44, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 rgba(102, 6, 22, 0.78);
+  --shadow-btn-dark: 0 10px 24px -10px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -2px 10px rgba(207, 17, 44, 0.22);
 
   /* Durations & Easings */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

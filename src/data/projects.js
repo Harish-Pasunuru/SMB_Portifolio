@@ -48,13 +48,13 @@ export const projects = [
     index: '02',
     name: 'CITYPULSE AI',
     category: 'Artificial Intelligence & Urban Intelligence',
-    status: 'In Development',
+    status: 'Completed',
     tags: ['ai', 'fullstack'],
     shortDescription:
       'An AI-powered urban intelligence and educational simulation platform designed to explore environmental conditions, infrastructure risks, and urban safety insights.',
     detailedDescription:
-      'A browser-based urban intelligence command center currently in active development. It combines a procedural 5×5 zone 3D city simulation and urban waterlogging model with live Open-Meteo weather forecast data, recorded USGS earthquake feeds, scenario comparisons, AI-assisted analysis workflows, and an interactive guided presentation tour. Planned features such as RoadGuard hazard alerts remain part of ongoing development.',
-    contribution: 'Personal project — active iterative development.',
+      'A browser-based urban intelligence command center that combines a procedural 5×5 zone 3D city simulation and urban waterlogging model with live Open-Meteo weather forecast data, recorded USGS earthquake feeds, scenario comparisons, AI-assisted analysis workflows, and an interactive guided presentation tour.',
+    contribution: 'Personal project — completed implementation.',
     features: [
       'Geographic city profiles and search',
       'Procedural interactive 3D city simulation',
@@ -63,7 +63,7 @@ export const projects = [
       'Recorded USGS earthquake catalog monitoring',
       'AI-assisted urban analysis and before/after comparisons',
       'Interactive guided tour and scenario views',
-      'RoadGuard hazard alerts (ongoing development area)',
+      'RoadGuard hazard alerts',
     ],
     techStack: [
       'Next.js',
@@ -84,20 +84,20 @@ export const projects = [
     githubUrl: 'https://github.com/Harish-Pasunuru/CITYPULSE-AI',
     liveUrl: 'https://citypulse-ai-mauve.vercel.app/',
     disclaimer:
-      'Educational simulation only — simulated outputs rely on a representative 5×5 zone model and synthetic parameters. CITYPULSE AI is not an official emergency warning, flood, or disaster prediction system. The project is actively in development and pending features are not claimed as complete.',
+      'Educational simulation only — simulated outputs rely on a representative 5×5 zone model and synthetic parameters. CITYPULSE AI is not an official emergency warning, flood, or disaster prediction system.',
     urlNote: null,
   },
   {
     id: 'find-out',
     index: '03',
-    name: 'Find_out',
+    name: 'Find_Out',
     category: 'Collaborative Full-Stack Cybersecurity',
-    status: 'In Development',
+    status: 'Completed',
     tags: ['fullstack', 'frontend', 'ai'],
     shortDescription:
       'A collaborative AI-assisted digital risk protection platform focused on identifying potential online threats, brand impersonation, and suspicious applications.',
     detailedDescription:
-      'Developed collaboratively by Team PIRATES for the HacXLerate 2026 national-level hackathon (Round 2 Qualified), Find_out explores digital risk assessment, brand impersonation detection, suspicious application monitoring, investigation workflows, and AI-assisted security insights. This project remains in active development and not all backend modules or AI gateway integrations are finalized in the live deployment.',
+      'Developed collaboratively by Team PIRATES for the HacXLerate 2026 national-level hackathon (Round 2 Qualified), Find_Out explores digital risk assessment, brand impersonation detection, suspicious application monitoring, investigation workflows, and AI-assisted security insights.',
     contribution:
       'Team PIRATES collaborative project (HacXLerate 2026 — Round 2 Qualified). My role was Frontend Developer, building interface components and dashboard views; overall backend, database, and platform architecture were collaborative team efforts rather than sole ownership.',
     features: [
@@ -121,11 +121,11 @@ export const projects = [
     ],
     cardTech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     image: '/projects/find-out.webp',
-    imageAlt: 'Live screenshot of Find_out Digital Risk Protection Threat Intelligence Dashboard',
+    imageAlt: 'Live screenshot of Find_Out Digital Risk Protection Threat Intelligence Dashboard',
     githubUrl: 'https://github.com/Harish-Pasunuru/Find_Out',
     liveUrl: 'https://findout-henna.vercel.app/',
     disclaimer:
-      'Collaborative team build (Team PIRATES — my contribution: Frontend Developer). Currently in development; some backend integrations and external AI modules are not yet complete.',
+      'Collaborative team build (Team PIRATES — my contribution: Frontend Developer).',
     urlNote: null,
   },
   {
@@ -180,12 +180,11 @@ export const projects = [
     cardTech: ['Web UI', 'JavaScript', 'AI API Integration', 'Vercel'],
     image: '/projects/siera-ai.webp',
     imageAlt: 'Live screenshot of Siera AI conversational assistant interface',
-    // Verified on 2026-12-17: https://github.com/Harish-Pasunuru/Siera_AI_Vercel returned HTTP 404 (private or renamed).
     githubUrl: null,
+    repositoryVisibility: 'private',
     liveUrl: 'https://sieraaivercel.vercel.app/',
     disclaimer: null,
-    urlNote:
-      'Source repository button is hidden because the supplied GitHub URL (Siera_AI_Vercel) returned HTTP 404 during verification. Exact server-side repository stack will be confirmed once the repository is made public or an updated URL is configured.',
+    urlNote: null,
   },
   {
     id: 'elitekart',
@@ -222,7 +221,7 @@ export const projects = [
     index: '07',
     name: 'FleetFlow',
     category: 'Vehicle Rental Management System',
-    status: 'Running',
+    status: 'Completed',
     tags: ['fullstack'],
     shortDescription:
       'A full-stack vehicle rental and tracking management system designed to centralize vehicles, customers, rentals, payments, and maintenance operations.',
@@ -266,8 +265,8 @@ export const projects = [
     ],
     techStack: ['AI API Integration', 'Web Application'],
     cardTech: ['In Development', 'AI Guidance'],
-    image: null,
-    imageAlt: 'Placeholder preview for FutureFlow AI — currently in development',
+    image: '/projects/futureflow-ai.webp',
+    imageAlt: 'Screenshot of FutureFlow AI career guidance interface',
     githubUrl: null,
     liveUrl: null,
     disclaimer:

@@ -13,7 +13,7 @@ export const hackathons = [
     category: 'National-Level Hackathon',
     team: 'Team PIRATES',
     role: 'Frontend Developer',
-    projectName: 'Digital Risk Protection Platform — Find_out',
+    projectName: 'Digital Risk Protection Platform — Find_Out',
     relatedProjectId: 'find-out',
     achievement: 'Round 2 Qualified & Participated',
     highlightAchievement: true,

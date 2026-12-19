@@ -5971,7 +5971,6 @@ export const certificates = [
     project: 'Digital Risk Protection Platform',
     topics: [],
     associatedOrgs: [],
-    originalFilename: '94d84cb05c0540d38ce36198172fe14c.pdf (keep outside public/)',
     previewImage: '/certificates/hacxlerate-2026.webp',
     previewAvailable: false,
     verificationNote:
@@ -5994,7 +5993,6 @@ export const certificates = [
     project: null,
     topics: [],
     associatedOrgs: [],
-    originalFilename: '211541b6-5126-49f2-9d30-3d0496327368.pdf (keep outside public/)',
     previewImage: '/certificates/innovex-2026.webp',
     previewAvailable: false,
     verificationNote:

@@ -15,6 +15,10 @@
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_REQUESTS_PER_WINDOW = 5;
 const MIN_ELAPSED_MS = 2500; // reject instant bot submissions
+const MAX_NAME_LENGTH = 100;
+const MAX_EMAIL_LENGTH = 160;
+const MAX_SUBJECT_LENGTH = 160;
+const MAX_MESSAGE_LENGTH = 2000;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ipHits = new Map();
@@ -130,7 +134,7 @@ export default async function handler(req, res) {
 
   // Elapsed-time spam check
   const elapsedMs = Number(body.elapsedMs);
-  if (Number.isFinite(elapsedMs) && elapsedMs >= 0 && elapsedMs < MIN_ELAPSED_MS) {
+  if (!Number.isFinite(elapsedMs) || elapsedMs < MIN_ELAPSED_MS) {
     return res.status(400).json({ error: 'Please wait a moment before submitting the form.' });
   }
 
@@ -141,9 +145,21 @@ export default async function handler(req, res) {
 
   const fieldErrors = {};
   if (name.length < 2) fieldErrors.name = 'Please enter your name (at least 2 characters).';
+  if (String(body.name || '').trim().length > MAX_NAME_LENGTH) {
+    fieldErrors.name = `Name cannot exceed ${MAX_NAME_LENGTH} characters.`;
+  }
   if (!EMAIL_RE.test(email)) fieldErrors.email = 'Please enter a valid email address.';
+  if (String(body.email || '').trim().length > MAX_EMAIL_LENGTH) {
+    fieldErrors.email = `Email address cannot exceed ${MAX_EMAIL_LENGTH} characters.`;
+  }
   if (subject.length < 3) fieldErrors.subject = 'Please enter a subject (at least 3 characters).';
+  if (String(body.subject || '').trim().length > MAX_SUBJECT_LENGTH) {
+    fieldErrors.subject = `Subject cannot exceed ${MAX_SUBJECT_LENGTH} characters.`;
+  }
   if (message.length < 10) fieldErrors.message = 'Please enter a message (at least 10 characters).';
+  if (String(body.message || '').trim().length > MAX_MESSAGE_LENGTH) {
+    fieldErrors.message = `Message cannot exceed ${MAX_MESSAGE_LENGTH} characters.`;
+  }
 
   if (Object.keys(fieldErrors).length > 0) {
     return res.status(400).json({ error: 'Please check the highlighted fields.', fieldErrors });

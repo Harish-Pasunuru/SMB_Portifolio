@@ -37,7 +37,7 @@ export const certificates = [
     previewImage: '/certificates/veloop-internship.webp',
     previewAvailable: true,
     verificationNote:
-      'Awaiting upload of a sanitized public preview (private IDs/QR codes masked). Document details have not been independently verified against the source PDF in this workspace.',
+      'User-supplied preview image loaded from public/certificates/. Details are shown as provided and have not been independently authenticated by the issuer.',
   },
   {
     id: 'be10x-ai-workshop',
@@ -65,7 +65,7 @@ export const certificates = [
     previewImage: '/certificates/be10x-ai-workshop.webp',
     previewAvailable: true,
     verificationNote:
-      'Awaiting upload of a sanitized public preview. Details are recorded from your provided summary and have not been independently authenticated.',
+      'User-supplied preview image loaded from public/certificates/. Details are shown as provided and have not been independently authenticated by the issuer.',
   },
   {
     id: 'hacxlerate-2026',
@@ -88,7 +88,7 @@ export const certificates = [
     previewImage: '/certificates/hacxlerate-2026.webp',
     previewAvailable: true,
     verificationNote:
-      'National-level hackathon credential. Awaiting upload of a sanitized public preview; not independently authenticated.',
+      'National-level hackathon credential preview loaded from public/certificates/. Details have not been independently authenticated by the issuer.',
   },
   {
     id: 'innovex-2026',
@@ -111,7 +111,7 @@ export const certificates = [
     previewImage: '/certificates/innovex-2026.webp',
     previewAvailable: true,
     verificationNote:
-      'Awaiting upload of a sanitized public preview; credential details have not been independently verified against the source PDF.',
+      'User-supplied preview image loaded from public/certificates/. Details have not been independently authenticated by the issuer.',
   },
   {
     id: 'think-sprint-3',
@@ -123,11 +123,11 @@ export const certificates = [
     categoryLabel: 'Hackathon',
     achievement: 'Certificate of Participation',
     highlight: false,
-    issuedDate: 'Date not confirmed',
+    issuedDate: '2026',
     duration: '24 Hours',
     team: null,
     role: 'Participant',
-    project: null,
+    project: 'CITYPULSE AI',
     topics: [],
     associatedOrgs: [
       'Student Tribe',
@@ -137,7 +137,7 @@ export const certificates = [
     ],
     originalFilename: 'Certificate photograph (crop & sanitize before uploading)',
     previewImage: '/certificates/think-sprint-3.webp',
-    previewAvailable: false,
+    previewAvailable: true,
     verificationNote:
       'Certificate photograph was not attached in this session. Upload a perspective-corrected, cropped, sanitized preview to public/certificates/think-sprint-3.webp.',
   },
@@ -151,7 +151,7 @@ export const certificates = [
     categoryLabel: 'Hackathon',
     achievement: 'Certificate of Participation',
     highlight: false,
-    issuedDate: 'Date not confirmed',
+    issuedDate: '2026',
     duration: null,
     team: 'Team INTERNS',
     role: 'Participant',
@@ -160,7 +160,7 @@ export const certificates = [
     associatedOrgs: [],
     originalFilename: 'External certificate link (kept private until approved)',
     previewImage: '/certificates/404-hackathon.webp',
-    previewAvailable: false,
+    previewAvailable:true,
     verificationNote:
       'External document link is intentionally withheld from public rendering until you review, verify details, and approve publishing a sanitized preview.',
   },

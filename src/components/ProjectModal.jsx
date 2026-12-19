@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, Info, Users, Sparkles } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Info, Users, ImageOff, Lock } from 'lucide-react';
 import { GitHubIcon } from './BrandIcons';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useFocusTrap } from '../hooks/useFocusTrap';
@@ -60,12 +60,20 @@ export function ProjectModal({ project, onClose }) {
                   onError={() => setImgError(true)}
                 />
               ) : (
-                <div className="project-card__placeholder project-modal__placeholder">
-                  <Sparkles size={34} className="project-card__placeholder-icon" />
-                  <span className="project-card__placeholder-code">{project.index}</span>
-                  <strong className="project-card__placeholder-label">In Development</strong>
+                <div
+                  className="project-card__placeholder project-modal__placeholder"
+                  role="img"
+                  aria-label={`${project.name} — preview image pending`}
+                >
+                  <ImageOff size={32} className="project-card__placeholder-icon" aria-hidden="true" />
+                  <span className="project-card__placeholder-code" aria-hidden="true">
+                    {project.index}
+                  </span>
+                  <strong className="project-card__placeholder-label">Preview Pending</strong>
                   <span className="project-card__placeholder-sub">
-                    Genuine preview screenshot will appear once uploaded to public/projects/{project.id}.webp
+                    {project.image
+                      ? `Upload screenshot to public${project.image} · Status: ${project.status}`
+                      : `Screenshot will appear once added to public/projects/${project.id}.webp · Status: ${project.status}`}
                   </span>
                 </div>
               )}
@@ -137,6 +145,16 @@ export function ProjectModal({ project, onClose }) {
               )}
 
               <div className="project-modal__footer">
+                {project.repositoryVisibility === 'private' && (
+                  <span
+                    className="project-modal__private-repository"
+                    aria-label="GitHub repository is private"
+                    title="Private Repository"
+                  >
+                    <Lock size={14} aria-hidden="true" />
+                    <span>Private Repository</span>
+                  </span>
+                )}
                 {isValidHttpUrl(project.liveUrl) && (
                   <a
                     href={project.liveUrl}

@@ -114,10 +114,10 @@ Then set `previewAvailable: true` for each uploaded item in `src/data/certificat
 3. Set `resume.available: true` in `src/data/profile.js` to reveal the Hero **Download Resume** and About **View Resume** buttons.
 
 ### 5. Profile Visibility Flags (`src/data/profile.js`)
-- `showCollege`: `false` (enable only if you approve displaying the college name)
-- `showCgpa`: `false` (enable only if you approve displaying the CGPA)
-- `showLocation`: `false` (enable only if you approve displaying the location)
-- `showPublicEmail`: `false` (enable only after approving a public contact address)
+- `showCollege`: `false` (enable only if you approve displaying your college name)
+- `showCgpa`: `false` (enable only if you approve displaying your CGPA)
+- `showLocation`: `false` (enable only if you approve displaying your location)
+- `showPublicEmail`: `true` (flip to `false` anytime to hide the public contact address)
 
 ---
 
@@ -129,7 +129,7 @@ By default (`VITE_CONTACT_ENABLED=false`), the contact form clearly notes that s
 2. In **Vercel → Project → Settings → Environment Variables**, add:
    - `RESEND_API_KEY` — your Resend API key (server-only)
    - `CONTACT_FROM_EMAIL` — verified sender, e.g. `Portfolio <onboarding@resend.dev>`
-   - `CONTACT_RECIPIENT_EMAIL` — the approved destination inbox
+   - `CONTACT_RECIPIENT_EMAIL` — `hastagharish999@gmail.com`
    - `CONTACT_ALLOWED_ORIGINS` — optional comma-separated origins, e.g. `https://your-site.vercel.app`
    - `VITE_CONTACT_ENABLED` — `true`
 3. Redeploy on Vercel.

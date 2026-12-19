@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { ShieldCheck, Award } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { CERTIFICATE_FILTERS, certificates } from '../data/certificates';
 import { SectionHeading } from '../components/SectionHeading';
 import { CertificateFilters } from '../components/CertificateFilters';
@@ -41,14 +41,6 @@ export function CertificatesSection({ onSelectCertificate }) {
           onChange={setActiveFilter}
         />
 
-        <p className="certs-privacy-note">
-          <ShieldCheck size={15} aria-hidden="true" />
-          <span>
-            To protect privacy, original PDFs, QR codes, and external document links are excluded
-            from public display. Sanitized image previews will appear automatically once uploaded to{' '}
-            <code>public/certificates/</code>.
-          </span>
-        </p>
 
         {filtered.length === 0 ? (
           <div className="empty-state glass-panel">

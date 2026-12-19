@@ -56,11 +56,7 @@ export default function App() {
       </a>
 
       {/* Fixed cinematic obsidian-and-crimson ambient layer */}
-      <div className="ambient-stage" aria-hidden="true">
-        <div className="ambient-orb ambient-orb--one" />
-        <div className="ambient-orb ambient-orb--two" />
-        <div className="ambient-grid" />
-      </div>
+      <div className="ambient-stage" aria-hidden="true" />
 
       {/* Fixed floating crimson bokeh & ember particles */}
       <ParticleBackground />

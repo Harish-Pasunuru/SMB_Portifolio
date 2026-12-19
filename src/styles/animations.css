@@ -48,19 +48,19 @@
     transform: translateX(0);
   }
   20% {
-    text-shadow: -3px 0 rgba(255, 23, 68, 0.85), 3px 0 rgba(56, 189, 248, 0.55);
+    text-shadow: -3px 0 rgba(255, 30, 56, 0.85), 3px 0 rgba(56, 189, 248, 0.55);
     transform: translateX(1px);
   }
   40% {
-    text-shadow: 2px 0 rgba(255, 23, 68, 0.75), -2px 0 rgba(251, 113, 133, 0.6);
+    text-shadow: 2px 0 rgba(255, 30, 56, 0.75), -2px 0 rgba(251, 113, 133, 0.6);
     transform: translateX(-1px);
   }
   65% {
-    text-shadow: -1px 0 rgba(255, 23, 68, 0.35), 1px 0 rgba(255, 255, 255, 0.25);
+    text-shadow: -1px 0 rgba(255, 30, 56, 0.35), 1px 0 rgba(255, 255, 255, 0.25);
     transform: translateX(0);
   }
   100% {
-    text-shadow: 0 0 28px rgba(225, 29, 72, 0.28);
+    text-shadow: 0 0 28px rgba(207, 17, 44, 0.28);
     transform: translateX(0);
   }
 }

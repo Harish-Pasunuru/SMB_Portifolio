@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react';
 
+/**
+ * Tracks the currently active section ID using live bounding rects so positions
+ * stay accurate across GSAP ScrollTrigger pinning, sticky tracks, and resizes.
+ */
 export function useActiveSection(sectionIds) {
   const [activeId, setActiveId] = useState(sectionIds[0] || 'home');
 
   useEffect(() => {
     if (typeof window === 'undefined' || !sectionIds.length) return undefined;
-
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
-      .sort((a, b) => a.offsetTop - b.offsetTop);
-
-    if (!elements.length) return undefined;
 
     let rafId = 0;
     const updateActive = () => {
@@ -20,17 +17,30 @@ export function useActiveSection(sectionIds) {
       const viewportH = window.innerHeight;
       const marker = scrollY + Math.min(viewportH * 0.34, 280);
 
-      // If near the very bottom of the page, highlight the last section
       if (scrollY + viewportH >= document.documentElement.scrollHeight - 48) {
-        setActiveId(elements[elements.length - 1].id);
+        setActiveId(sectionIds[sectionIds.length - 1]);
         return;
       }
 
-      let current = elements[0].id;
-      for (const el of elements) {
-        const top = el.offsetTop;
-        if (top <= marker) {
-          current = el.id;
+      const measured = sectionIds
+        .map((id) => {
+          const el = document.getElementById(id);
+          if (!el) return null;
+          // If GSAP wrapped the section inside a pin-spacer, measure the spacer's document top
+          const anchor = el.parentElement?.classList.contains('pin-spacer')
+            ? el.parentElement
+            : el;
+          return { id, top: anchor.getBoundingClientRect().top + scrollY };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.top - b.top);
+
+      if (!measured.length) return;
+
+      let current = measured[0].id;
+      for (let i = 0; i < measured.length; i += 1) {
+        if (measured[i].top <= marker) {
+          current = measured[i].id;
         }
       }
       setActiveId(current);
