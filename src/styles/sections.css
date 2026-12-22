@@ -5,13 +5,11 @@
   position: relative;
   height: 185svh;
   z-index: 3;
-  margin-bottom: -44svh;
   --hero-radius: clamp(18px, 2.2vw, 26px);
 }
 
 .hero-track--compact {
   height: 138svh;
-  margin-bottom: -22svh;
 }
 
 .hero-track--static {
@@ -48,6 +46,177 @@
   perspective-origin: 54% 50%;
   --split: 0;
   overflow: visible;
+}
+
+/* Hero-only 3D frame: decorative layers stay clipped to the stage and never
+   become descendants of the locked typography or portrait. */
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  overflow: clip;
+  opacity: 0;
+  transform: translate3d(var(--frame-x, 0px), var(--frame-y, 0px), 0);
+  transform-origin: 52% 52%;
+  clip-path: polygon(
+    18px 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0 calc(100% - 18px),
+    0 18px
+  );
+  will-change: transform, opacity;
+}
+
+.hero-frame--revealed {
+  opacity: 1;
+  animation: heroFrameReveal 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.72), rgba(112, 112, 122, 0.34) 18%, transparent 34%),
+    linear-gradient(295deg, rgba(255, 30, 56, 0.82), rgba(92, 6, 22, 0.5) 28%, rgba(255, 255, 255, 0.26) 74%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 8px rgba(255, 30, 56, 0.24));
+}
+
+.hero-frame::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  clip-path: inherit;
+  border: 1px solid rgba(255, 48, 75, 0.46);
+  box-shadow:
+    inset 0 0 18px rgba(255, 30, 56, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.92);
+}
+
+.hero-frame__lip {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28) 12%,
+    rgba(255, 30, 56, 0.72) 48%,
+    rgba(255, 255, 255, 0.28) 88%,
+    transparent
+  );
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.82),
+    0 0 10px rgba(255, 30, 56, 0.28);
+}
+
+.hero-frame__lip--top {
+  top: 7px;
+}
+
+.hero-frame__lip--bottom {
+  bottom: 7px;
+  transform: rotate(180deg);
+}
+
+.hero-frame__slash {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 30, 56, 0.82), rgba(255, 219, 225, 0.46), transparent);
+  box-shadow: 0 0 12px rgba(255, 30, 56, 0.38);
+  opacity: 0.55;
+  transform-origin: left center;
+}
+
+.hero-frame__slash--one {
+  top: 18%;
+  left: 47%;
+  width: 40%;
+  transform: rotate(-66deg);
+}
+
+.hero-frame__slash--two {
+  top: 69%;
+  left: 54%;
+  width: 36%;
+  transform: rotate(62deg);
+}
+
+.hero-frame__slash--three {
+  top: 24%;
+  left: 88%;
+  width: 24%;
+  transform: rotate(72deg);
+}
+
+.hero-frame__slash--four {
+  top: 73%;
+  left: 4%;
+  width: 31%;
+  transform: rotate(-52deg);
+}
+
+.hero-frame__travel {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  width: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff1e38, #fff, transparent);
+  box-shadow: 0 0 12px rgba(255, 30, 56, 0.68);
+  animation: heroFrameEdgeTravel 5.5s ease-in-out infinite;
+}
+
+@keyframes heroFrameReveal {
+  from {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%, 0 100%, 0 100%, 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(
+      18px 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% calc(100% - 18px),
+      calc(100% - 18px) 100%,
+      18px 100%,
+      0 calc(100% - 18px),
+      0 18px
+    );
+  }
+}
+
+@keyframes heroFrameEdgeTravel {
+  0%,
+  12% {
+    transform: translateX(-80%);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.85;
+  }
+  72% {
+    opacity: 0.85;
+  }
+  88%,
+  100% {
+    transform: translateX(520%);
+    opacity: 0;
+  }
 }
 
 /* Outer wrapper strictly owned by GSAP ScrollTrigger */
@@ -2173,8 +2342,47 @@
     display: none;
   }
 
+  .hero-frame {
+    clip-path: polygon(
+      10px 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      10px 100%,
+      0 calc(100% - 10px),
+      0 10px
+    );
+  }
+
+  .hero-frame::after {
+    inset: 5px;
+  }
+
+  .hero-frame__slash--three,
+  .hero-frame__slash--four {
+    display: none;
+  }
+
   .stats-section {
     padding-top: clamp(3rem, 6vh, 4.5rem);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame--revealed {
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero-frame__travel {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-frame__slash {
+    opacity: 0.24;
   }
 }
 

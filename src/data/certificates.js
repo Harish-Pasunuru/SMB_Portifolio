@@ -138,8 +138,7 @@ export const certificates = [
     originalFilename: 'Certificate photograph (crop & sanitize before uploading)',
     previewImage: '/certificates/think-sprint-3.webp',
     previewAvailable: true,
-    verificationNote:
-      'Certificate photograph was not attached in this session. Upload a perspective-corrected, cropped, sanitized preview to public/certificates/think-sprint-3.webp.',
+    
   },
   {
     id: '404-hackathon',

@@ -156,6 +156,7 @@ function measurePortraitBox(stageEl, wrapEl, imgEl, isCompact) {
 export function Hero({ ready }) {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
+  const frameRef = useRef(null);
   const primaryWrapRef = useRef(null);
   const primaryImgRef = useRef(null);
   const motionRefs = useRef([]);
@@ -258,10 +259,18 @@ export function Hero({ ready }) {
       const nx = (event.clientX - rect.left) / rect.width - 0.5;
       const ny = (event.clientY - rect.top) / rect.height - 0.5;
       rendererRef.current?.setPointer(nx, ny);
+      if (frameRef.current) {
+        frameRef.current.style.setProperty('--frame-x', `${(nx * 7).toFixed(2)}px`);
+        frameRef.current.style.setProperty('--frame-y', `${(ny * 5).toFixed(2)}px`);
+      }
     };
 
     const onLeave = () => {
       rendererRef.current?.setPointer(0, 0);
+      if (frameRef.current) {
+        frameRef.current.style.setProperty('--frame-x', '0px');
+        frameRef.current.style.setProperty('--frame-y', '0px');
+      }
       setHoveredId(null);
     };
 
@@ -289,6 +298,11 @@ export function Hero({ ready }) {
       });
       stage.style.setProperty('--split', '0');
       track.style.pointerEvents = '';
+      if (frameRef.current) {
+        frameRef.current.style.opacity = '';
+        frameRef.current.style.setProperty('--frame-x', '0px');
+        frameRef.current.style.setProperty('--frame-y', '0px');
+      }
       if (scrollCueRef.current) scrollCueRef.current.style.opacity = '';
     };
 
@@ -330,6 +344,9 @@ export function Hero({ ready }) {
       stage.style.setProperty('--split', Math.min(1, p * 2.4).toFixed(3));
       track.style.pointerEvents = p > 0.5 ? 'none' : '';
       rendererRef.current?.setSplit(p);
+      if (frameRef.current) {
+        frameRef.current.style.opacity = fade.toFixed(3);
+      }
 
       if (scrollCueRef.current) {
         scrollCueRef.current.style.opacity = String(Math.max(0, 1 - p * 7));
@@ -621,6 +638,20 @@ export function Hero({ ready }) {
               </div>
             );
           })}
+
+          <div
+            ref={frameRef}
+            className={`hero-frame ${isRevealed ? 'hero-frame--revealed' : ''}`}
+            aria-hidden="true"
+          >
+            <span className="hero-frame__lip hero-frame__lip--top" />
+            <span className="hero-frame__lip hero-frame__lip--bottom" />
+            <span className="hero-frame__slash hero-frame__slash--one" />
+            <span className="hero-frame__slash hero-frame__slash--two" />
+            <span className="hero-frame__slash hero-frame__slash--three" />
+            <span className="hero-frame__slash hero-frame__slash--four" />
+            <span className="hero-frame__travel" />
+          </div>
 
           {!reducedMotion && (
             <a

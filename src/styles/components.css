@@ -209,32 +209,103 @@
    ========================================================================== */
 .navbar {
   position: fixed;
-  top: 0;
-  inset-inline: 0;
+  top: clamp(0.55rem, 1.1vw, 0.85rem);
+  inset-inline: clamp(0.65rem, 2vw, 1.35rem);
   height: var(--nav-height);
   z-index: var(--z-nav);
   display: flex;
   align-items: center;
-  background: rgba(8, 8, 12, 0.32);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: background var(--dur-base) ease, border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+  isolation: isolate;
+  transition: filter var(--dur-base) ease;
+}
+
+.navbar::before,
+.navbar::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+.navbar::before {
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 26%, rgba(0, 0, 0, 0.72)),
+    linear-gradient(110deg, rgba(207, 17, 44, 0.24), rgba(8, 8, 12, 0.82) 40%, rgba(8, 8, 12, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(207, 17, 44, 0.38),
+    0 18px 42px -18px rgba(0, 0, 0, 0.92);
+}
+
+.navbar::after {
+  inset: 4px 3px -5px;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(28, 28, 34, 0.82) 34%, rgba(5, 5, 8, 0.96));
+  border: 1px solid rgba(207, 17, 44, 0.18);
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.72));
 }
 
 .navbar--scrolled {
-  background: rgba(8, 8, 12, 0.84);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(207, 17, 44, 0.24);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85);
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5));
+}
+
+.navbar--scrolled::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 24%, rgba(0, 0, 0, 0.82)),
+    linear-gradient(110deg, rgba(207, 17, 44, 0.34), rgba(8, 8, 12, 0.88) 38%, rgba(8, 8, 12, 0.96));
+  border-color: rgba(207, 17, 44, 0.28);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 30, 56, 0.5),
+    0 22px 48px -20px rgba(0, 0, 0, 0.96);
 }
 
 .navbar__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  z-index: 2;
+}
+
+.navbar__inner::before {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    0 calc(100% - 9px),
+    0 9px
+  );
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(207, 17, 44, 0.24);
 }
 
 .navbar__logo {
