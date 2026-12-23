@@ -26,8 +26,8 @@ import { gsap, ScrollTrigger } from '../animations/gsapConfig';
 const DESKTOP_SHARDS = [
   {
     id: 'left',
-    clip: 'polygon(0% 0%, 49% 0%, 57% 74%, 47% 100%, 0% 100%)',
-    seams: ['M 49 0 L 57 74 L 47 100'],
+    clip: 'polygon(0% 0%, 49% 0%, 57% 82%, 47% 100%, 0% 100%)',
+    seams: ['M 49 0 L 57 82 L 47 100'],
     split: { x: -24, y: -14, z: 75, rx: 4, ry: 15, rz: -5.5 }, // vw, vh, px, deg
     hover: { x: 0, y: 0 }, // Keep interactive buttons rock-solid under cursor
     hasContent: true,
@@ -35,28 +35,28 @@ const DESKTOP_SHARDS = [
   },
   {
     id: 'upper',
-    clip: 'polygon(49% 0%, 90% 0%, 84% 67%, 57% 74%)',
-    seams: ['M 49 0 L 57 74', 'M 57 74 L 84 67', 'M 90 0 L 84 67'],
+    clip: 'polygon(49% 0%, 90% 0%, 84% 76%, 57% 82%)',
+    seams: ['M 49 0 L 57 82', 'M 57 82 L 84 76', 'M 90 0 L 84 76'],
     split: { x: 5, y: -32, z: -120, rx: 16, ry: 4, rz: 4.5 },
-    hover: { x: 3, y: -12 },
+    hover: { x: 0, y: 0 },
     hasContent: false,
     primaryPortrait: true,
   },
   {
     id: 'lower',
-    clip: 'polygon(57% 74%, 84% 67%, 91% 100%, 47% 100%)',
-    seams: ['M 47 100 L 57 74 L 84 67 L 91 100'],
+    clip: 'polygon(57% 82%, 84% 76%, 91% 100%, 47% 100%)',
+    seams: ['M 47 100 L 57 82 L 84 76 L 91 100'],
     split: { x: -6, y: 28, z: 110, rx: -13, ry: -3, rz: -3.5 },
-    hover: { x: -3, y: 11 },
+    hover: { x: 0, y: 0 },
     hasContent: false,
     primaryPortrait: false,
   },
   {
     id: 'right',
-    clip: 'polygon(90% 0%, 100% 0%, 100% 100%, 91% 100%, 84% 67%)',
-    seams: ['M 90 0 L 84 67 L 91 100'],
+    clip: 'polygon(90% 0%, 100% 0%, 100% 100%, 91% 100%, 84% 76%)',
+    seams: ['M 90 0 L 84 76 L 91 100'],
     split: { x: 26, y: 9, z: 65, rx: -3, ry: -19, rz: 6.5 },
-    hover: { x: 14, y: 5 },
+    hover: { x: 0, y: 0 },
     hasContent: false,
     primaryPortrait: false,
   },
@@ -156,12 +156,12 @@ function measurePortraitBox(stageEl, wrapEl, imgEl, isCompact) {
 export function Hero({ ready }) {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
-  const frameRef = useRef(null);
   const primaryWrapRef = useRef(null);
   const primaryImgRef = useRef(null);
   const motionRefs = useRef([]);
   const canvasRefs = useRef([]);
   const scrollCueRef = useRef(null);
+  const frameRef = useRef(null);
   const rendererRef = useRef(null);
   const splitProgressRef = useRef(0);
 
@@ -259,17 +259,19 @@ export function Hero({ ready }) {
       const nx = (event.clientX - rect.left) / rect.width - 0.5;
       const ny = (event.clientY - rect.top) / rect.height - 0.5;
       rendererRef.current?.setPointer(nx, ny);
+      // Decorative frame parallax (frame shell itself stays static for the
+      // locked content; only depth/slash layers consume these vars)
       if (frameRef.current) {
-        frameRef.current.style.setProperty('--frame-x', `${(nx * 7).toFixed(2)}px`);
-        frameRef.current.style.setProperty('--frame-y', `${(ny * 5).toFixed(2)}px`);
+        frameRef.current.style.setProperty('--fx', `${(nx * 6).toFixed(2)}px`);
+        frameRef.current.style.setProperty('--fy', `${(ny * 5).toFixed(2)}px`);
       }
     };
 
     const onLeave = () => {
       rendererRef.current?.setPointer(0, 0);
       if (frameRef.current) {
-        frameRef.current.style.setProperty('--frame-x', '0px');
-        frameRef.current.style.setProperty('--frame-y', '0px');
+        frameRef.current.style.setProperty('--fx', '0px');
+        frameRef.current.style.setProperty('--fy', '0px');
       }
       setHoveredId(null);
     };
@@ -298,12 +300,8 @@ export function Hero({ ready }) {
       });
       stage.style.setProperty('--split', '0');
       track.style.pointerEvents = '';
-      if (frameRef.current) {
-        frameRef.current.style.opacity = '';
-        frameRef.current.style.setProperty('--frame-x', '0px');
-        frameRef.current.style.setProperty('--frame-y', '0px');
-      }
       if (scrollCueRef.current) scrollCueRef.current.style.opacity = '';
+      if (frameRef.current) frameRef.current.style.opacity = '';
     };
 
     if (reducedMotion) {
@@ -344,12 +342,14 @@ export function Hero({ ready }) {
       stage.style.setProperty('--split', Math.min(1, p * 2.4).toFixed(3));
       track.style.pointerEvents = p > 0.5 ? 'none' : '';
       rendererRef.current?.setSplit(p);
-      if (frameRef.current) {
-        frameRef.current.style.opacity = fade.toFixed(3);
-      }
 
       if (scrollCueRef.current) {
         scrollCueRef.current.style.opacity = String(Math.max(0, 1 - p * 7));
+      }
+      if (frameRef.current) {
+        // Frame shell dissolves with the split so flying shards never pass
+        // behind a static ring; restores fully on scroll-back
+        frameRef.current.style.opacity = String(Math.max(0, 1 - p * 1.7));
       }
       if (p > 0.06) {
         setHoveredId((prev) => (prev !== null ? null : prev));
@@ -639,18 +639,31 @@ export function Hero({ ready }) {
             );
           })}
 
+          {/* Decorative 3D dashboard frame — beveled ring, corner cuts, inner
+              depth, travelling edge light & crimson slashes. Overlay only:
+              pointer-events none, never touches the locked content block. */}
           <div
             ref={frameRef}
-            className={`hero-frame ${isRevealed ? 'hero-frame--revealed' : ''}`}
+            className={`hero-frame ${isRevealed ? 'is-revealed' : ''}`}
             aria-hidden="true"
           >
-            <span className="hero-frame__lip hero-frame__lip--top" />
-            <span className="hero-frame__lip hero-frame__lip--bottom" />
-            <span className="hero-frame__slash hero-frame__slash--one" />
-            <span className="hero-frame__slash hero-frame__slash--two" />
-            <span className="hero-frame__slash hero-frame__slash--three" />
-            <span className="hero-frame__slash hero-frame__slash--four" />
-            <span className="hero-frame__travel" />
+            <div className="hero-frame__depth" />
+            <div className="hero-frame__side" />
+            <div className="hero-frame__bevel">
+              <span className="hero-frame__travel hero-frame__travel--h" />
+              <span className="hero-frame__travel hero-frame__travel--v" />
+              <span className="hero-frame__travel hero-frame__travel--bottom" />
+              <span className="hero-frame__travel hero-frame__travel--left" />
+            </div>
+            <div className="hero-frame__bevel2" />
+            <span className="hero-frame__corner hero-frame__corner--tl" />
+            <span className="hero-frame__corner hero-frame__corner--tr" />
+            <span className="hero-frame__corner hero-frame__corner--br" />
+            <span className="hero-frame__corner hero-frame__corner--bl" />
+            <span className="hero-slash hero-slash--1" />
+            <span className="hero-slash hero-slash--2" />
+            <span className="hero-slash hero-slash--3" />
+            <span className="hero-slash hero-slash--4" />
           </div>
 
           {!reducedMotion && (

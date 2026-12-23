@@ -209,72 +209,68 @@
    ========================================================================== */
 .navbar {
   position: fixed;
-  top: clamp(0.55rem, 1.1vw, 0.85rem);
-  inset-inline: clamp(0.65rem, 2vw, 1.35rem);
+  top: 0;
+  inset-inline: 0;
   height: var(--nav-height);
   z-index: var(--z-nav);
   display: flex;
   align-items: center;
-  isolation: isolate;
-  transition: filter var(--dur-base) ease;
-}
-
-.navbar::before,
-.navbar::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  clip-path: polygon(
-    14px 0,
-    calc(100% - 14px) 0,
-    100% 14px,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    14px 100%,
-    0 calc(100% - 14px),
-    0 14px
-  );
-}
-
-.navbar::before {
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 26%, rgba(0, 0, 0, 0.72)),
-    linear-gradient(110deg, rgba(207, 17, 44, 0.24), rgba(8, 8, 12, 0.82) 40%, rgba(8, 8, 12, 0.9));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(207, 17, 44, 0.38),
-    0 18px 42px -18px rgba(0, 0, 0, 0.92);
-}
-
-.navbar::after {
-  inset: 4px 3px -5px;
-  z-index: -2;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(28, 28, 34, 0.82) 34%, rgba(5, 5, 8, 0.96));
-  border: 1px solid rgba(207, 17, 44, 0.18);
-  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.72));
+  background: rgba(6, 6, 10, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Full-width hairline removed so the nav reads as an independent floating panel */
+  border-bottom: 1px solid transparent;
+  transition: background var(--dur-base) ease, border-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
 }
 
 .navbar--scrolled {
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5));
+  background: rgba(5, 5, 9, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: transparent;
+  box-shadow: 0 16px 38px -20px rgba(0, 0, 0, 0.92);
 }
 
-.navbar--scrolled::before {
+/* Underside extrusion plate. It follows the same chamfer as the glass panel,
+   offset down a few pixels to read as a separate machined slab. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 7px;
+  bottom: 5px;
+  left: 50%;
+  right: auto;
+  width: min(100%, var(--container-max));
+  max-width: var(--container-max);
+  margin: 0;
+  border-radius: 16px;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 24%, rgba(0, 0, 0, 0.82)),
-    linear-gradient(110deg, rgba(207, 17, 44, 0.34), rgba(8, 8, 12, 0.88) 38%, rgba(8, 8, 12, 0.96));
-  border-color: rgba(207, 17, 44, 0.28);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1px 0 rgba(255, 30, 56, 0.5),
-    0 22px 48px -20px rgba(0, 0, 0, 0.96);
+    linear-gradient(180deg, transparent 0%, transparent 76%, rgba(207, 17, 44, 0.28) 88%, rgba(0, 0, 0, 0.96) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 30, 56, 0.84) 18%, rgba(46, 7, 15, 0.98) 48%, rgba(0, 0, 0, 0.98) 100%);
+  transform: translate(-50%, 4px);
+  pointer-events: none;
+}
+
+/* Layered outer drop shadow of the floating panel (mirrors the .container box,
+   drawn outside the clipped element so clip-path cannot cut it away) */
+.navbar::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  top: 7px;
+  bottom: 6px;
+  left: 50%;
+  right: auto;
+  width: min(100%, var(--container-max));
+  max-width: var(--container-max);
+  margin: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.86));
+  filter: blur(14px);
+  transform: translate(-50%, 8px);
+  pointer-events: none;
 }
 
 .navbar__inner {
@@ -283,29 +279,127 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  z-index: 2;
+  /* Panel breathing room (content layout rules above are unchanged) */
+  padding-block: 0.52rem;
+  background:
+    linear-gradient(180deg, rgba(14, 14, 20, 0.92), rgba(7, 7, 11, 0.96));
+  /* Diagonal clipped corners — angular futuristic cut */
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px),
+    0 16px
+  );
+  transition: box-shadow var(--dur-base) ease, background var(--dur-base) ease;
 }
 
+/* Beveled outer border plate: full clipped polygon (metallic top -> crimson edge) */
 .navbar__inner::before {
   content: '';
   position: absolute;
-  inset: 7px 0;
-  z-index: -1;
-  pointer-events: none;
+  inset: 0;
+  z-index: -2;
   clip-path: polygon(
-    9px 0,
-    calc(100% - 9px) 0,
-    100% 9px,
-    100% calc(100% - 9px),
-    calc(100% - 9px) 100%,
-    9px 100%,
-    0 calc(100% - 9px),
-    0 9px
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px),
+    0 16px
   );
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.24) 5%,
+    rgba(255, 30, 56, 0.98) 20%,
+    rgba(207, 17, 44, 0.64) 48%,
+    rgba(5, 5, 9, 0.94) 78%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(207, 17, 44, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+/* Inner glass surface (inset 1.6px -> reveals the border plate as a crisp
+   beveled ring that follows the diagonal cuts) + layered depth shadows */
+.navbar__inner::after {
+  content: '';
+  position: absolute;
+  inset: 2.7px;
+  z-index: -1;
+  clip-path: polygon(
+    13px 0,
+    calc(100% - 13px) 0,
+    100% 13px,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    13px 100%,
+    0 calc(100% - 13px),
+    0 13px
+  );
+  background:
+    linear-gradient(100deg, rgba(255, 30, 56, 0) 32%, rgba(255, 30, 56, 0.14) 50%, rgba(255, 30, 56, 0) 66%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 44%),
+    linear-gradient(180deg, rgba(13, 13, 19, 0.9), rgba(8, 8, 12, 0.95));
+  background-size: 240% 100%, 100% 100%, 100% 100%;
+  background-position: -130% 0, 0 0, 0 0;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 0 0 2px rgba(207, 17, 44, 0.2),
+    inset 0 0 24px -5px rgba(207, 17, 44, 0.25),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.76),
+    inset 0 -20px 32px -24px rgba(0, 0, 0, 0.98);
+  pointer-events: none;
+}
+
+/* Subtle periodic crimson glass sweep, synchronized with the Hero frame */
+@media (prefers-reduced-motion: no-preference) {
+  .navbar__inner::after {
+    animation: navGlassSweep 7.8s ease-in-out 0.75s infinite;
+  }
+}
+
+@keyframes navGlassSweep {
+  0% {
+    background-position: -130% 0, 0 0, 0 0;
+  }
+  32% {
+    background-position: 340% 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 340% 0, 0 0, 0 0;
+  }
+}
+
+.navbar--scrolled .navbar__inner {
+  background: linear-gradient(180deg, rgba(11, 11, 16, 0.96), rgba(6, 6, 10, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(207, 17, 44, 0.16),
+    inset 0 0 26px -8px rgba(207, 17, 44, 0.3),
+    inset 0 -20px 32px -26px rgba(0, 0, 0, 0.95);
+}
+
+.navbar--scrolled .navbar__inner::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 30, 56, 1) 22%,
+    rgba(207, 17, 44, 0.6) 60%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
 }
 
 .navbar__logo {
@@ -778,24 +872,6 @@
   gap: 0.45rem;
 }
 
-.project-card__private-repository,
-.project-modal__private-repository {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.project-card__private-repository {
-  padding: 0.42rem 0.58rem;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.035);
-}
-
 /* Project Modal */
 .project-modal__hero {
   width: 100%;
@@ -950,14 +1026,6 @@
   gap: 0.75rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--border-subtle);
-}
-
-.project-modal__private-repository {
-  min-height: 42px;
-  padding: 0.68rem 0.9rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.035);
 }
 
 /* ==========================================================================
@@ -1859,6 +1927,16 @@
 }
 
 @media (max-width: 640px) {
+  /* Keep the floating panel's extrusion/shadow distinct from the Hero bezel. */
+  .navbar::before {
+    transform: translate(-50%, 2px);
+  }
+
+  .navbar::after {
+    transform: translate(-50%, 5px);
+    filter: blur(10px);
+  }
+
   .contact-form__row {
     grid-template-columns: 1fr;
   }
