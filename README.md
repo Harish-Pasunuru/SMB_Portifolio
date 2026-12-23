@@ -2,7 +2,7 @@
 
 # HARI. — Pasunuru Harish
 
-[**Explore the portfolio ↗**](https://portifolio-liard-zeta.vercel.app/) · [Projects](#eight-projects) · [Local setup](#run-locally) · [LinkedIn](https://www.linkedin.com/in/harish-pasunuru-309819380)
+[**Explore the portfolio ↗**](https://smbportifolio.vercel.app/) · [Projects](#eight-projects) · [Local setup](#run-locally) · [LinkedIn](https://www.linkedin.com/in/harish-pasunuru-309819380)
 
 I’m Hari, a B.Tech student studying Artificial Intelligence and Machine Learning. I built this portfolio to show how I approach frontend problems, from keeping a player’s XP after a refresh to helping someone compare two flood simulations.
 
@@ -175,4 +175,4 @@ Keep secrets out of variables prefixed with `VITE_`, which are exposed to the br
 
 ---
 
-[Pasunuru Harish](https://github.com/Harish-Pasunuru) · [Portfolio](https://portifolio-liard-zeta.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/harish-pasunuru-309819380)
+[Pasunuru Harish](https://github.com/Harish-Pasunuru) · [Portfolio](https://smbportifolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/harish-pasunuru-309819380)
